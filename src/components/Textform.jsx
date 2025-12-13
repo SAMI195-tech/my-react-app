@@ -38,6 +38,7 @@ export default function Textform(props) {
     
     const handcopy = () => {
         navigator.clipboard.writeText(text);
+        document.getSelection().removeAllRanges();
         props.showAlert('Copied to clipboard!', 'success');
     }
 
@@ -47,19 +48,19 @@ export default function Textform(props) {
       <h1>{props.heading}</h1>
       <div className="mb-3 my-3">
               <textarea className="form-control" value={text} onChange={changeText} style={{backgroundColor : props.mode === 'light' ? 'white' : 'black', color : props.mode === 'light' ? 'black' : 'white'}}id="exampleFormControlTextarea1" rows="8"></textarea>
-              <button className="btn btn-secondary my-3" onClick={handleclik}>Convert to Uppercase</button>
-              <button className="btn btn-secondary my-3 mx-3" onClick={handlecheck}>Convert to Lowercase</button>
-              <button className="btn btn-secondary my-3 mx-1" onClick={handleCapitalize}>Captalized</button>
-              <button className="btn btn-secondary my-3 mx-3" onClick={handcopy}>Copy to Clipboard</button>
-              <button className="btn btn-secondary my-2" onClick={clearText}>Clear</button>
-              <button className="btn btn-secondary my-2 mx-3" onClick={clearExtra}>Remove extra spaces</button>
+              <button disabled={text.length === 0} className="btn btn-secondary my-3" onClick={handleclik}>Convert to Uppercase</button>
+              <button disabled={text.length === 0}  className="btn btn-secondary my-3 mx-3" onClick={handlecheck}>Convert to Lowercase</button>
+              <button disabled={text.length === 0} className="btn btn-secondary my-3 mx-1" onClick={handleCapitalize}>Captalized</button>
+              <button disabled={text.length === 0} className="btn btn-secondary my-3 mx-3" onClick={handcopy}>Copy to Clipboard</button>
+              <button disabled={text.length === 0} className="btn btn-secondary my-2" onClick={clearText}>Clear</button>
+              <button disabled={text.length === 0} className="btn btn-secondary my-2 mx-3" onClick={clearExtra}>Remove extra spaces</button>
           </div>
-          <div className="container my-3"></div>
+          <div className="container my-3 "></div>
         <h3>Your text summary</h3>
         <p>{text.trim().split(/\s+/).filter(Boolean).length} Words and {text.length} Characters</p>
-        <p>Time for read {0.008 * text.split(" ").length} minutes</p>
+        <p>Time for read {0.008 * text.split(/\s+/).filter(Boolean).length} minutes</p>
         <h3>Preview</h3>
-        <p>{text.length>0?text:'Enter something to preview here'}</p>
+        <p>{text.length>0?text:'Nothing to preview'}</p>
         </div>
           </>
   )

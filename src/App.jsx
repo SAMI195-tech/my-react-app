@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Navbar from './components/Navbar'
 import Textform from './components/Textform'
-import About from './components/about'
+// import About from './components/about'
 import Alert from './components/Alert'
 import { Routes, Route } from 'react-router-dom'
 
@@ -72,13 +72,7 @@ function App() {
   return(
   <><Navbar title="TextUtils" about="about textutils" name={name} red={red} blue={blue} yellow={yellow} mode={mode} toggledark={toggledark} togglered={togglered} toggleblue={toggleblue} toggleyellow={toggleyellow}/>
   <Alert alert={alert}/>
-  <Routes>
-    <Route path='/' element={<Textform  showAlert={showAlert} heading = "Enter the text to analyze below" mode={mode}/>} />
-    <Route path='/about' element={ <div className="container my-3">
-    <About/>
-  </div> } />
-   
-  </Routes>
+    <Textform  showAlert={showAlert} heading = "Enter the text to analyze below" mode={mode}/>
   </>
   );
 }
